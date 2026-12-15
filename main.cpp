@@ -5,6 +5,7 @@
 #include "sjf.hpp"
 #include "priority.hpp"
 #include "rr.hpp"
+#include "mlq.hpp"
 int main(){
   std::vector<Procesos> base;
   std::cout << "Capturando procesos reales (/proc) con delta 2000 ms...\n";
@@ -40,4 +41,8 @@ int main(){
   auto r_rr = rr.simular(base);
   UI::printResult("RR", r_rr, true);
   UI::printGantt(r_rr);
+  MLQ mlq(2.0);
+  auto r_mlq = mlq.simular(base);
+  UI::printResult("MLQ", r_mlq, true, false, true);
+  UI::printGantt(r_mlq, true);
 }
