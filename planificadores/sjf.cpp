@@ -1,0 +1,66 @@
+#include "sjf.hpp"
+#include <algorithm>
+#include <limits>
+
+std::vector<Procesos> SJF::simular(std::vector<Procesos> procesos){
+
+
+  if(procesos.empty()){
+    return {};
+  }
+
+  std::sort(procesos.begin(), procesos.end(),
+    [](const Procesos& a, const Procesos& b){
+      if(a.tiempo_Llegada != b.tiempo_Llegada)
+        return a.tiempo_Llegada < b.tiempo_Llegada;
+      return a.rafaga < b.rafaga;
+    });
+
+  const int n = static_cast<int>(procesos.size());
+  std::vector<bool> finalizado(n, false);
+  int completado = 0;
+  double tiempo = 0.0;
+  const double EPS = 1e-9;
+
+  while(completado < n){
+    int mejor = -1;
+    for(int i = 0; i < n; ++i){
+      if(finalizado[i]) continue;
+      if(procesos[i].tiempo_Llegada > tiempo + EPS)
+        continue;
+      if(mejor == -1 ||
+        procesos[i].rafaga < procesos[mejor].rafaga){
+        mejor = i;
+      }
+    }
+
+    if(mejor == -1){
+      double sgte_Llegada = std::numeric_limits<double>::max();
+      for(int i = 0; i < n; ++i){
+        if(!finalizado[i] && procesos[i].tiempo_Llegada < sgte_Llegada)
+          sgte_Llegada = procesos[i].tiempo_Llegada;
+      }
+      if(sgte_Llegada > tiempo + EPS){
+
+        tiempo = sgte_Llegada;
+      }
+      continue;
+    }
+
+    Procesos& p = procesos[mejor];
+    double inicio = tiempo;
+    double final = tiempo + p.rafaga;
+    p.tiempo_Inicio = inicio;
+    p.tiempo_Fin = final;
+    p.turnaround_tiempo = final - p.tiempo_Llegada;
+    p.tiempo_Espera = p.turnaround_tiempo - p.rafaga;
+    p.tiempo_Respuesta = inicio - p.tiempo_Llegada;
+    p.segmentos = 1;
+
+    tiempo = final;
+    finalizado[mejor] = true;
+    ++completado;
+  }
+
+  return procesos;
+}
