@@ -1,0 +1,7 @@
+*.o
+*.d
+/simulador
+/imgui/
+/build/
+core
+core.*

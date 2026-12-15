@@ -3,6 +3,7 @@
 #include <exception>
 #include "ui.hpp"
 #include "sjf.hpp"
+#include "priority.hpp"
 int main(){
   std::vector<Procesos> base;
   std::cout << "Capturando procesos reales (/proc) con delta 2000 ms...\n";
@@ -30,4 +31,8 @@ int main(){
   auto r_sjf = sjf.simular(base);
   UI::printResult("SJF", r_sjf, false);
   UI::printGantt(r_sjf);
+  Priority priority;
+  auto r_priority = priority.simular(base);
+  UI::printResult("Priority", r_priority, false, true);
+  UI::printGantt(r_priority);
 }
