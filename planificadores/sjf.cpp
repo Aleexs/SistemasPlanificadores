@@ -2,11 +2,11 @@
 #include <algorithm>
 #include <limits>
 
-std::vector<Procesos> SJF::simular(std::vector<Procesos> procesos){
-
+SchedulingResultado SJF::simular(std::vector<Procesos> procesos){
+  std::vector<GanttEntry> gantt;
 
   if(procesos.empty()){
-    return {};
+    return buildResult({},{},false);
   }
 
   std::sort(procesos.begin(), procesos.end(),
@@ -41,26 +41,21 @@ std::vector<Procesos> SJF::simular(std::vector<Procesos> procesos){
           sgte_Llegada = procesos[i].tiempo_Llegada;
       }
       if(sgte_Llegada > tiempo + EPS){
-
+        gantt.push_back({-1, "Idle", tiempo, sgte_Llegada, 0, -1});
         tiempo = sgte_Llegada;
       }
       continue;
     }
 
-    Procesos& p = procesos[mejor];
+    const Procesos& p = procesos[mejor];
     double inicio = tiempo;
     double final = tiempo + p.rafaga;
-    p.tiempo_Inicio = inicio;
-    p.tiempo_Fin = final;
-    p.turnaround_tiempo = final - p.tiempo_Llegada;
-    p.tiempo_Espera = p.turnaround_tiempo - p.rafaga;
-    p.tiempo_Respuesta = inicio - p.tiempo_Llegada;
-    p.segmentos = 1;
+    gantt.push_back({p.pid, p.nombre, inicio, final, 0, -1});
 
     tiempo = final;
     finalizado[mejor] = true;
     ++completado;
   }
 
-  return procesos;
+  return buildResult(std::move(procesos), std::move(gantt),false);
 }
