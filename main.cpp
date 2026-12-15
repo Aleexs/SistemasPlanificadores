@@ -4,6 +4,7 @@
 #include "ui.hpp"
 #include "sjf.hpp"
 #include "priority.hpp"
+#include "rr.hpp"
 int main(){
   std::vector<Procesos> base;
   std::cout << "Capturando procesos reales (/proc) con delta 2000 ms...\n";
@@ -35,4 +36,8 @@ int main(){
   auto r_priority = priority.simular(base);
   UI::printResult("Priority", r_priority, false, true);
   UI::printGantt(r_priority);
+  RR rr(2.0);
+  auto r_rr = rr.simular(base);
+  UI::printResult("RR", r_rr, true);
+  UI::printGantt(r_rr);
 }
