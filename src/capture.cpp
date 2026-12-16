@@ -61,7 +61,7 @@ CapturaProcesos::tomarSnapshot(){
   return snap;
 }
 
-bool  CapturaProcesos::esThleerK(int pid){
+bool  CapturaProcesos::esThreadK(int pid){
   std::ifstream f("/proc/" + std::to_string(pid) + "/cmdline");
   if(!f) return true;
   std::string content;
@@ -93,7 +93,7 @@ std::vector<Procesos>  CapturaProcesos::captura(double delta_ms){
 
     if(s2.estado != 'R' && s2.estado != 'S' && s2.estado != 'D') continue;
 
-    if(esThleerK(pid)) continue;
+    if(esThreadK(pid)) continue;
 
     
     if(s2.prioridad < 0) continue;
