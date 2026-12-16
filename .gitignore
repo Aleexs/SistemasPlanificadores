@@ -1,7 +1,40 @@
+# Bibliotecas externas
+/external/
+/imgui/
+
+# Archivos generados durante la compilacion
 *.o
 *.d
+*.obj
+*.a
+*.so
+
+# Ejecutables
 /simulador
-/imgui/
+/simulador_gui
+
+# Directorios de compilacion
 /build/
-core
-core.*
+/bin/
+/obj/
+
+# Archivos generados por la aplicacion
+/resultados.csv
+imgui.ini
+
+# Configuraciones locales de editores
+.vscode/
+.idea/
+.cache/
+compile_commands.json
+
+# Archivos temporales
+*.tmp
+*.log
+*.swp
+*.bak
+*~
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db

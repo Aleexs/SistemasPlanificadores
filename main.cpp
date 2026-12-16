@@ -15,7 +15,7 @@
 namespace{
   constexpr double EPS = 1e-9;
   constexpr double MIN_TIEMPO = 0.001;
-  constexpr double MAX_RAFAGA = 10.0;
+  constexpr double MAX_RAFAGA = 20.0;
   constexpr double MAX_LLEGADA = 60.0;
   constexpr double MAX_QUANTUM = 1.0;
   constexpr double MAX_TIEMPO = 120.0;
@@ -143,7 +143,7 @@ double quantum_mlq = 0.1;
         if(sub == 1){
           if(!UI::leerTiempo("Nueva Rafaga (s): ", MIN_TIEMPO, MAX_RAFAGA, p->rafaga)) break;
         }else{
-          if(!UI::leerTiempo("Nueva Llegada: ", 0.0, MAX_TIEMPO, p->tiempo_Llegada)) break;
+          if(!UI::leerTiempo("Nueva Llegada (s): ", 0.0, MAX_LLEGADA, p->tiempo_Llegada)) break;
         }
         std::cout << "Proceso modificado.\n";
         break;
