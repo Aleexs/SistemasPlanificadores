@@ -18,5 +18,5 @@ private:
   };
 
   static std::unordered_map<int, Snapshot> tomarSnapshot();
-  static bool esThleerK(int pid);
+  static bool esThreadK(int pid);
 };
