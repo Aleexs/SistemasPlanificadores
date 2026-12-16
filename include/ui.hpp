@@ -14,14 +14,9 @@ void printResult(const std::string& title,const SchedulingResultado& r,bool apro
 void printGantt(const SchedulingResultado& r,bool mostrar_mlq = false);
 void printMenu();
 
-int leerInt(const std::string& prompt);
-double leerDouble(const std::string& prompt);
-std::string leerLine(const std::string& prompt);
-
-double leerNoNegativoDouble(const std::string& prompt);
-double leerPositivoDouble(const std::string& prompt);
-int leerPriority(const std::string& prompt);
-
-bool confirmar(const std::string& prompt);
+bool leerLinea(const std::string& prompt, std::string& linea);
+bool leerEntero(const std::string& prompt, int minimo, int maximo, int& valor);
+bool leerTiempo(const std::string& prompt, double minimo, double maximo, double& valor);
+bool leerNombre(std::string& nombre);
 
 }

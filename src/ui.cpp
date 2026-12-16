@@ -1,7 +1,8 @@
 #include "ui.hpp"
 #include <iostream>
 #include <iomanip>
-#include <limits>
+#include <sstream>
+#include <cmath>
 #include <string>
 
 namespace UI{
@@ -22,7 +23,7 @@ namespace UI{
       std::cout << std::left
           << std::setw(8) << p.pid
           << std::setw(22) << p.nombre.substr(0, 21)
-          << std::setw(10) << std::fixed << std::setprecision(2)
+          << std::setw(10) << std::fixed << std::setprecision(3)
                   << p.rafaga
           << std::setw(10) << p.tiempo_Llegada
           << std::setw(6) << p.prioridad
@@ -127,83 +128,62 @@ namespace UI{
         << "Opcion: ";
   }
 
-  int leerInt(const std::string& prompt){
-    int v;
-    while(true){
-      std::cout << prompt;
-      if(std::cin >> v) return v;
-      std::cin.clear();
-      std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-      std::cout << "Entrada invalida. Reintente.\n";
-    }
-  }
-
-  double leerDouble(const std::string& prompt){
-    double v;
-    while(true){
-      std::cout << prompt;
-      if(std::cin >> v) return v;
-      std::cin.clear();
-      std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-      std::cout << "Entrada invalida. Reintente.\n";
-    }
-  }
-
-  std::string leerLine(const std::string& prompt){
+  bool leerLinea(const std::string& prompt, std::string& linea){
     std::cout << prompt;
-    std::string s;
-    std::cin >> std::ws;
-    std::getline(std::cin, s);
-    return s;
-  }
-
-  int leerNonNegativeInt(const std::string& prompt){
-    while(true){
-      int v = leerInt(prompt);
-      if(v >= 0) return v;
-      std::cout << " [ERROR] Debe ser >= 0. Reintente.\n";
+    if(!std::getline(std::cin, linea)){
+      return false;
     }
+    return true;
   }
 
-  int leerPriority(const std::string& prompt){
-  while(true){
-    int v = leerInt(prompt);
-    if(v >= 0 && v <= 39) return v;
-    std::cout << " [ERROR] PR debe estar en [0, 39] "
-         << "(20 + nice, nice in [-20, 19]). Reintente.\n";
-    }
-  }
-
-  double leerNoNegativoDouble(const std::string& prompt){
-    while(true){
-      double v = leerDouble(prompt);
-      if(v >= 0.0) return v;
-      std::cout << " [ERROR] Debe ser >= 0. Reintente.\n";
-    }
-  }
-
-  double leerPositivoDouble(const std::string& prompt){
-    while(true){
-      double v = leerDouble(prompt);
-      if(v > 0.0) return v;
-      std::cout << " [ERROR] Debe ser > 0. Reintente.\n";
-    }
-  }
-
-  bool confirmar(const std::string& prompt){
-    while(true){
-      std::cout << prompt;
-      std::string s;
-      if(!(std::cin >> s)){
-        std::cin.clear();
-        return false;
+  bool leerEntero(const std::string& prompt, int minimo, int maximo, int& valor){
+    std::string linea;
+    while(leerLinea(prompt, linea)){
+      std::istringstream entrada(linea);
+      int numero;
+      char extra;
+      if(entrada >> numero){
+        if(!(entrada >> extra) && numero >= minimo && numero <= maximo){
+          valor = numero;
+          return true;
+        }
       }
-      if(s == "s" || s == "S" || s == "si" || s == "Si" || s == "SI")
-        return true;
-      if(s == "n" || s == "N" || s == "no" || s == "No" || s == "NO")
-        return false;
-      std::cout << " Responda 's' o 'n'.\n";
+      std::cout << "Ingrese un entero entre " << minimo
+                << " y " << maximo << ".\n";
     }
+    return false;
+  }
+
+  bool leerTiempo(const std::string& prompt, double minimo, double maximo, double& valor){
+    std::string linea;
+    while(leerLinea(prompt, linea)){
+      std::istringstream entrada(linea);
+      double numero;
+      char extra;
+      if(entrada >> numero){
+        if(!(entrada >> extra) && std::isfinite(numero) &&
+           numero >= minimo && numero <= maximo){
+          valor = numero;
+          return true;
+        }
+      }
+      std::cout << std::defaultfloat << std::setprecision(10)
+                << "Tiempo invalido. Rango: " << minimo
+                << " a " << maximo << " segundos.\n";
+    }
+    return false;
+  }
+
+  bool leerNombre(std::string& nombre){
+    std::string linea;
+    while(leerLinea("Nombre: ", linea)){
+      if(linea.find_first_not_of(" \t\r\n") != std::string::npos){
+        nombre = linea;
+        return true;
+      }
+      std::cout << "El nombre no puede estar vacio.\n";
+    }
+    return false;
   }
 
 } // nombrespace UI
